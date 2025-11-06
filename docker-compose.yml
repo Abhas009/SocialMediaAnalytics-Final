@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: sm_backend
+    env_file:
+      - ./backend/.env
+    environment:
+      - GEMINI_MODEL=gemini-1.5-flash
+    ports:
+      - "8000:8000"
+    networks:
+      - sm_net
+
+  frontend:
+    build: ./frontend
+    container_name: sm_frontend
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    networks:
+      - sm_net
+
+networks:
+  sm_net:
+    driver: bridge
