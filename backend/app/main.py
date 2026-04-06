@@ -21,7 +21,7 @@ predictor = Predictor()
 
 @app.get("/health")
 def health():
-    return {"ok": True, "message": "Backend running successfully with Gemini model"}
+    return {"ok": True, "message": "Backend running successfully with Gemini model, and AI/pr-bot passed the test!!!!! "}
 
 @app.post("/predict")
 def predict(req: PredictRequest):
